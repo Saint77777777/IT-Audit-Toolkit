@@ -1,5 +1,12 @@
-﻿Thumbs.db
+Thumbs.db
 *.tmp
 ~$*
 # 大型原始日志，确需展示时再单独放小样例
 *.evtx
+
+# 详细事件 CSV 与 Linux 原始日志可能包含本机真实账号/主机信息，默认不入库
+reports/windows_logs/Windows_Security_Audit_*.csv
+reports/linux_logs/*.log
+
+# 保留空目录结构
+!**/.gitkeep
