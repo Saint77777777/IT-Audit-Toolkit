@@ -1,0 +1,16 @@
+﻿Module,FindingType,Severity,TargetObject,Details,Recommendation,SourceFile,RiskID
+模块07-Linux权限,Linux UID 0 非根账号,Critical,sysbackdoor,账号 sysbackdoor 的 UID 为 0（非 root）,仅 root 应持有 UID 0；核查该账号用途，改为 sudo 授权或禁用。,sample_linux_privileged.csv,R-001
+模块05-高权限账号风险,高权限账号长期未登录,High,admin01,高权限账号已经 208 天未登录（阈值 90 天）,核实账号用途与离岗情况；确认无需保留后禁用或删除，遵循最小权限原则。,sample_privileged_risk.csv,R-002
+模块05-高权限账号风险,普通用户加入高权限组,High,lisi,非 IT 部门账号（Finance）出现在 High 级别组：Administrators,确认是否为临时授权；若无需保留，按权限回收流程移出高权限组并记录审批依据。,sample_privileged_risk.csv,R-003
+模块06-账号资产核对,离职员工账号仍启用,High,lisi,员工 李四（E1002）状态为 Resigned，但其账号 lisi 仍为启用状态,与部门负责人确认离职日期，按离职流程禁用/回收账号，并检查该账号近期登录记录。,sample_reconciliation.csv,R-004
+模块08-统一规则,已禁用账号出现登录成功事件,High,wangwu,已禁用账号 wangwu 在 2026-12-24 03:12:45 出现 4624 登录成功事件（来源 203.0.113.7）,立即核查该账号登录来源与操作记录，确认是否存在账号滥用或凭证泄露。,sample_events.csv,R-005
+模块05-高权限账号风险,服务账号缺少负责人信息,Medium,service01,服务账号 Owner 为空，无法确认责任归属（匹配模式 svc* / *service* / *服务*）,补充负责人和用途说明，建立服务账号台账；优先核查具备高权限的服务账号。,sample_privileged_risk.csv,R-006
+模块05-高权限账号风险,服务账号缺少负责人信息,Medium,svc_backup,服务账号 Owner 为空，无法确认责任归属（匹配模式 svc* / *service* / *服务*）,补充负责人和用途说明，建立服务账号台账；优先核查具备高权限的服务账号。,sample_privileged_risk.csv,R-007
+模块05-高权限账号风险,已禁用但仍有权限记录,Medium,wangwu,账号已禁用，但仍在高权限组中：Server Operators,清理组成员关系，避免禁用账号残留权限被重新启用后滥用。,sample_privileged_risk.csv,R-008
+模块06-账号资产核对,账号与设备登记人员不一致,Medium,LT-002,资产 LT-002 登记使用人为 王五，但员工 E1002 名下的账号为：lisi,核对设备实际使用人与交接记录，确认后更新资产台账或账号归属。,sample_reconciliation.csv,R-009
+模块06-账号资产核对,资产分配给未知员工,Medium,LT-005,资产 LT-005（ThinkPad T14）登记给 E9999，但该员工不在员工名册中,核对资产交接记录，更新资产台账或补录员工信息。,sample_reconciliation.csv,R-010
+模块06-账号资产核对,账号没有对应员工,Medium,zhaoliu,核实账号实际使用人；补录 EmployeeID 或确认后回收无主账号。,核实账号实际使用人；补录 EmployeeID 或确认后回收无主账号。,sample_reconciliation.csv,R-011
+模块08-统一规则,同一账号短时间多次登录失败,Medium,zhangsan,账号 zhangsan 登录失败 5 次（阈值 5），来源 IP：203.0.113.5,核查来源 IP 与时间段，确认是否为暴力破解尝试；必要时封禁来源并重置密码。,sample_events.csv,R-012
+模块06-账号资产核对,一个员工拥有多个账号,Low,zhangsan; admin01,员工 E1001（张三）名下有 2 个账号：zhangsan; admin01,确认多账号是否为岗位职责所需（如管理员账号与日常账号分离）；清理不再使用的账号。,sample_reconciliation.csv,R-013
+模块04-安全组权限,高权限账号清单（信息项）,Review,"admin01, chenqi, lisi, svc_backup, wangwu","高权限账号共 5 个：admin01, chenqi, lisi, svc_backup, wangwu",供复核的高权限账号基线；定期核对成员变化。,Group_Membership_20261226_164809.csv,R-014
+模块07-Linux权限,Linux sudo 组成员,Review,demo_admin,账号 demo_admin 属于特权组/sudoers：sudo 组,确认该用户是否需要 sudo 权限；遵循最小权限原则，收敛到具体命令授权。,sample_linux_privileged.csv,R-015

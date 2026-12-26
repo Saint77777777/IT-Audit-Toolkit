@@ -1,0 +1,7 @@
+AssetTag,DeviceName,AssignedEmployeeID,AssignedTo,Status
+LT-001,LAB-PC-01,E1001,zhangsan,In Use
+LT-002,LAB-PC-02,E1002,wangwu,In Use
+LT-003,LAB-PC-03,E1004,zhaoliu,In Use
+LT-004,LAB-PC-04,E1005,chenqi,In Use
+LT-005,LAB-PC-05,E9999,unknown,In Use
+LT-006,LAB-PC-06,E1001,zhangsan,In Use

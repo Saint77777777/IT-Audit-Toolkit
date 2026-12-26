@@ -1,0 +1,11 @@
+﻿GroupName,GroupType,PrivilegeLevel,Description
+Domain Admins,Security,High,域管理员组
+Enterprise Admins,Security,High,企业管理员组
+Administrators,Security,High,管理员组
+Account Operators,Security,High,账号操作员组
+Backup Operators,Security,Medium,备份操作员组
+Server Operators,Security,Medium,服务器操作员组
+IT-Staff,Security,Low,IT 部门组
+Finance-Staff,Security,Low,财务部门组
+All-Staff,Security,Low,全员组
+Domain Users,Security,Low,域用户组

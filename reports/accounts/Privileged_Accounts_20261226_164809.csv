@@ -1,0 +1,6 @@
+﻿"SamAccountName","DisplayName","Enabled","Department","HighestPrivilege","PrivilegedGroups","AccountFound"
+"lisi","李四","True","Finance","High","Administrators","True"
+"wangwu","王五","False","HR","Medium","Server Operators","True"
+"chenqi","陈七","True","IT","Medium","Backup Operators","True"
+"admin01","域管理员账号","True","IT","High","Domain Admins; Enterprise Admins; Administrators","True"
+"svc_backup","备份服务账号","True","IT","Medium","Backup Operators","True"

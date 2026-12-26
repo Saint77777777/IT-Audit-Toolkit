@@ -1,0 +1,6 @@
+﻿"FindingType","SeveritySuggestion","SamAccountName","EmployeeID","EmployeeName","AssetTag","Details","ReviewSuggestion"
+"离职员工账号仍启用","High","lisi","E1002","李四","","员工 李四（E1002）状态为 Resigned，但其账号 lisi 仍为启用状态","与部门负责人确认离职日期，按离职流程禁用/回收账号，并检查该账号近期登录记录。"
+"账号没有对应员工","Medium","zhaoliu","","","","账号 zhaoliu 的 EmployeeID 为空","核实账号实际使用人；补录 EmployeeID 或确认后回收无主账号。"
+"账号与设备登记人员不一致","Medium","wangwu","E1002","李四","LT-002","资产 LT-002 登记使用人为 wangwu，但员工 E1002 名下的账号为：lisi(李四)","核对设备实际使用人与交接记录，确认后更新资产台账或账号归属。"
+"资产分配给未知员工","Medium","","E9999","","LT-005","资产 LT-005（LAB-PC-05）登记给 E9999，但该员工不在员工名册中","核对资产交接记录，更新资产台账或补录员工信息。"
+"一个员工拥有多个账号","Low","zhangsan, admin01","E1001","张三","","员工 E1001（张三）名下有 2 个账号：zhangsan, admin01","确认多账号是否为岗位职责所需（如管理员账号与日常账号分离）；清理不再使用的账号。"

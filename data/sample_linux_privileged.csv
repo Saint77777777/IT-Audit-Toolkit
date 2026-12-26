@@ -1,0 +1,6 @@
+﻿UserName,UID,GID,Home,Shell,IsUID0,InPrivilegedGroup,SudoersMatch,PrivilegeSource,Notes
+root,0,0,/root,/bin/bash,True,True,True,UID 0 + sudoers,系统超级用户
+demo_admin,1001,1001,/home/demo_admin,/bin/bash,False,True,True,sudo 组,演示用管理员账号
+demo_user,1002,1002,/home/demo_user,/bin/bash,False,False,False,-,普通用户
+svc_sync,1500,1500,/var/lib/svc,/usr/sbin/nologin,False,False,False,-,服务账号（无登录 shell）
+sysbackdoor,0,0,/tmp,/bin/bash,True,False,False,UID 0,演示用 UID 0 后门账号（模拟攻击者手法，仅测试用）

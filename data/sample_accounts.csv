@@ -1,7 +1,9 @@
-﻿SamAccountName,DisplayName,Enabled,LastLogonDate,PasswordLastSet,WhenCreated,Department
-zhangsan,张三,True,2026-12-10,2026-10-01,2025-01-10,IT
-lisi,李四,True,2026-08-01,2026-05-01,2024-06-15,Finance
-wangwu,王五,False,2026-03-01,2025-12-01,2023-03-12,HR
-zhaoliu,赵六,True,,2026-11-01,2026-09-01,Research
-chenqi,陈七,True,2026-09-15,2026-08-20,2024-12-01,IT
-service01,系统服务账号,True,,2026-01-01,2023-01-01,IT
+﻿SamAccountName,DisplayName,Enabled,LastLogonDate,PasswordLastSet,WhenCreated,Department,EmployeeID,Description,Owner
+zhangsan,张三,True,2026-12-10,2026-10-01,2025-01-10,IT,E1001,IT 支持工程师,zhangsan
+lisi,李四,True,2026-08-01,2026-05-01,2024-06-15,Finance,E1002,财务专员,lisi
+wangwu,王五,False,2026-03-01,2025-12-01,2023-03-12,HR,E1003,HR 专员,wangwu
+zhaoliu,赵六,True,,2026-11-01,2026-09-01,Research,,研究员,
+chenqi,陈七,True,2026-09-15,2026-08-20,2024-12-01,IT,E1005,IT 运维工程师,chenqi
+service01,系统服务账号,True,,2026-01-01,2023-01-01,IT,,系统服务账号,
+admin01,域管理员账号,True,2026-06-01,2026-01-15,2022-05-20,IT,E1001,域管理员账号,zhangsan
+svc_backup,备份服务账号,True,,2025-12-01,2022-08-01,IT,,备份服务账号,

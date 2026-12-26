@@ -1,0 +1,18 @@
+SamAccountName,GroupName
+zhangsan,IT-Staff
+zhangsan,All-Staff
+lisi,Finance-Staff
+lisi,All-Staff
+lisi,Administrators
+wangwu,All-Staff
+wangwu,Server Operators
+zhaoliu,All-Staff
+chenqi,IT-Staff
+chenqi,All-Staff
+chenqi,Backup Operators
+admin01,Domain Admins
+admin01,Enterprise Admins
+admin01,Administrators
+admin01,All-Staff
+svc_backup,Backup Operators
+svc_backup,All-Staff

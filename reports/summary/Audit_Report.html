@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>IT-Audit-Toolkit V2.0 审计报告</title>
+<style>
+    body { font-family: "Microsoft YaHei", "Segoe UI", sans-serif; margin: 0; background: #f4f6f8; color: #222; }
+    .header { background: #1f2d3d; color: #fff; padding: 28px 40px; }
+    .header h1 { margin: 0 0 6px 0; font-size: 22px; }
+    .header .meta { color: #b0bec5; font-size: 13px; }
+    .container { padding: 24px 40px; max-width: 1280px; margin: 0 auto; }
+    .cards { display: flex; gap: 16px; margin: 18px 0 26px 0; flex-wrap: wrap; }
+    .card { background: #fff; border-radius: 8px; padding: 16px 26px; min-width: 130px; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+    .card-num { font-size: 30px; font-weight: 700; }
+    .card-label { color: #666; font-size: 13px; margin-top: 2px; }
+    h2 { font-size: 17px; border-left: 4px solid #1f2d3d; padding-left: 10px; margin: 30px 0 12px 0; }
+    table { border-collapse: collapse; width: 100%; background: #fff; font-size: 13px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    th, td { border: 1px solid #e0e4e8; padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: #f0f3f6; white-space: nowrap; }
+    tr:nth-child(even) td { background: #fafbfc; }
+    .chip { color: #fff; padding: 2px 10px; border-radius: 10px; font-size: 12px; white-space: nowrap; }
+    .note { background: #fff8e1; border: 1px solid #ffe082; padding: 12px 16px; border-radius: 6px; font-size: 13px; margin-top: 18px; }
+    .footer { color: #888; font-size: 12px; padding: 24px 40px; line-height: 1.8; }
+</style>
+</head>
+<body>
+<div class="header">
+    <h1>IT Account &amp; Security Log Audit Toolkit — V2.0 统一审计报告</h1>
+    <div class="meta">生成时间：2026-12-26 16:48:39　|　风险发现：15 条　|　数据来源：模块 02 / 04 / 05 / 06 / 07 输出</div>
+</div>
+<div class="container">
+    <div class="cards"><div class="card" style="border-top:4px solid #b00020"><div class="card-num">1</div><div class="card-label">Critical</div></div><div class="card" style="border-top:4px solid #d32f2f"><div class="card-num">4</div><div class="card-label">High</div></div><div class="card" style="border-top:4px solid #f57c00"><div class="card-num">7</div><div class="card-label">Medium</div></div><div class="card" style="border-top:4px solid #f9a825"><div class="card-num">1</div><div class="card-label">Low</div></div><div class="card" style="border-top:4px solid #1976d2"><div class="card-num">2</div><div class="card-label">Review</div></div></div>
+
+    <h2>按模块统计</h2>
+    <table>
+        <tr><th>模块</th><th>发现数</th><th>Critical</th><th>High</th><th>Medium</th><th>Low</th><th>Review</th></tr>
+        <tr><td>模块04-安全组权限</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr><td>模块05-高权限账号风险</td><td>5</td><td>0</td><td>2</td><td>3</td><td>0</td><td>0</td></tr><tr><td>模块06-账号资产核对</td><td>5</td><td>0</td><td>1</td><td>3</td><td>1</td><td>0</td></tr><tr><td>模块07-Linux权限</td><td>2</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr><td>模块08-统一规则</td><td>2</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+    </table>
+
+    <h2>风险明细（按严重级别排序）</h2>
+    <table>
+        <tr><th>编号</th><th>模块</th><th>级别</th><th>风险类型</th><th>对象</th><th>详情</th><th>处置建议</th></tr>
+        <tr><td>R-001</td><td>模块07-Linux权限</td><td><span class="chip" style="background:#b00020">Critical</span></td><td>Linux UID 0 非根账号</td><td>sysbackdoor</td><td>账号 sysbackdoor 的 UID 为 0（非 root）</td><td>仅 root 应持有 UID 0；核查该账号用途，改为 sudo 授权或禁用。</td></tr><tr><td>R-002</td><td>模块05-高权限账号风险</td><td><span class="chip" style="background:#d32f2f">High</span></td><td>高权限账号长期未登录</td><td>admin01</td><td>高权限账号已经 208 天未登录（阈值 90 天）</td><td>核实账号用途与离岗情况；确认无需保留后禁用或删除，遵循最小权限原则。</td></tr><tr><td>R-003</td><td>模块05-高权限账号风险</td><td><span class="chip" style="background:#d32f2f">High</span></td><td>普通用户加入高权限组</td><td>lisi</td><td>非 IT 部门账号（Finance）出现在 High 级别组：Administrators</td><td>确认是否为临时授权；若无需保留，按权限回收流程移出高权限组并记录审批依据。</td></tr><tr><td>R-004</td><td>模块06-账号资产核对</td><td><span class="chip" style="background:#d32f2f">High</span></td><td>离职员工账号仍启用</td><td>lisi</td><td>员工 李四（E1002）状态为 Resigned，但其账号 lisi 仍为启用状态</td><td>与部门负责人确认离职日期，按离职流程禁用/回收账号，并检查该账号近期登录记录。</td></tr><tr><td>R-005</td><td>模块08-统一规则</td><td><span class="chip" style="background:#d32f2f">High</span></td><td>已禁用账号出现登录成功事件</td><td>wangwu</td><td>已禁用账号 wangwu 在 2026-12-24 03:12:45 出现 4624 登录成功事件（来源 203.0.113.7）</td><td>立即核查该账号登录来源与操作记录，确认是否存在账号滥用或凭证泄露。</td></tr><tr><td>R-006</td><td>模块05-高权限账号风险</td><td><span class="chip" style="background:#f57c00">Medium</span></td><td>服务账号缺少负责人信息</td><td>service01</td><td>服务账号 Owner 为空，无法确认责任归属（匹配模式 svc* / *service* / *服务*）</td><td>补充负责人和用途说明，建立服务账号台账；优先核查具备高权限的服务账号。</td></tr><tr><td>R-007</td><td>模块05-高权限账号风险</td><td><span class="chip" style="background:#f57c00">Medium</span></td><td>服务账号缺少负责人信息</td><td>svc_backup</td><td>服务账号 Owner 为空，无法确认责任归属（匹配模式 svc* / *service* / *服务*）</td><td>补充负责人和用途说明，建立服务账号台账；优先核查具备高权限的服务账号。</td></tr><tr><td>R-008</td><td>模块05-高权限账号风险</td><td><span class="chip" style="background:#f57c00">Medium</span></td><td>已禁用但仍有权限记录</td><td>wangwu</td><td>账号已禁用，但仍在高权限组中：Server Operators</td><td>清理组成员关系，避免禁用账号残留权限被重新启用后滥用。</td></tr><tr><td>R-009</td><td>模块06-账号资产核对</td><td><span class="chip" style="background:#f57c00">Medium</span></td><td>账号与设备登记人员不一致</td><td>LT-002</td><td>资产 LT-002 登记使用人为 王五，但员工 E1002 名下的账号为：lisi</td><td>核对设备实际使用人与交接记录，确认后更新资产台账或账号归属。</td></tr><tr><td>R-010</td><td>模块06-账号资产核对</td><td><span class="chip" style="background:#f57c00">Medium</span></td><td>资产分配给未知员工</td><td>LT-005</td><td>资产 LT-005（ThinkPad T14）登记给 E9999，但该员工不在员工名册中</td><td>核对资产交接记录，更新资产台账或补录员工信息。</td></tr><tr><td>R-011</td><td>模块06-账号资产核对</td><td><span class="chip" style="background:#f57c00">Medium</span></td><td>账号没有对应员工</td><td>zhaoliu</td><td>核实账号实际使用人；补录 EmployeeID 或确认后回收无主账号。</td><td>核实账号实际使用人；补录 EmployeeID 或确认后回收无主账号。</td></tr><tr><td>R-012</td><td>模块08-统一规则</td><td><span class="chip" style="background:#f57c00">Medium</span></td><td>同一账号短时间多次登录失败</td><td>zhangsan</td><td>账号 zhangsan 登录失败 5 次（阈值 5），来源 IP：203.0.113.5</td><td>核查来源 IP 与时间段，确认是否为暴力破解尝试；必要时封禁来源并重置密码。</td></tr><tr><td>R-013</td><td>模块06-账号资产核对</td><td><span class="chip" style="background:#f9a825">Low</span></td><td>一个员工拥有多个账号</td><td>zhangsan; admin01</td><td>员工 E1001（张三）名下有 2 个账号：zhangsan; admin01</td><td>确认多账号是否为岗位职责所需（如管理员账号与日常账号分离）；清理不再使用的账号。</td></tr><tr><td>R-014</td><td>模块04-安全组权限</td><td><span class="chip" style="background:#1976d2">Review</span></td><td>高权限账号清单（信息项）</td><td>admin01, chenqi, lisi, svc_backup, wangwu</td><td>高权限账号共 5 个：admin01, chenqi, lisi, svc_backup, wangwu</td><td>供复核的高权限账号基线；定期核对成员变化。</td></tr><tr><td>R-015</td><td>模块07-Linux权限</td><td><span class="chip" style="background:#1976d2">Review</span></td><td>Linux sudo 组成员</td><td>demo_admin</td><td>账号 demo_admin 属于特权组/sudoers：sudo 组</td><td>确认该用户是否需要 sudo 权限；遵循最小权限原则，收敛到具体命令授权。</td></tr>
+    </table>
+
+    
+</div>
+<div class="footer">
+    <strong>项目边界声明：</strong>本报告由个人学习项目 IT-Audit-Toolkit 自动生成，基于模拟数据或个人测试环境输出，
+    不构成正式企业安全审计结论；所有风险条目均需人工复核后再执行任何账号或权限变更。<br>
+    风险级别说明：Critical = 需立即处理（如 UID 0 非根账号、禁用账号仍有登录）｜ High = 高风险（离职未回收、普通用户持高权限、特权账号长期未登录）｜
+    Medium = 中风险（权限残留、资产不一致、服务账号缺负责人）｜ Low = 低风险（多账号）｜ Review = 信息项（sudo 成员、特权账号基线）。
+</div>
+</body>
+</html>

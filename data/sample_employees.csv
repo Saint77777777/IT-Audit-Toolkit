@@ -1,0 +1,6 @@
+﻿EmployeeID,DisplayName,Department,EmploymentStatus,Title
+E1001,张三,IT,Active,IT 支持工程师
+E1002,李四,Finance,Resigned,财务专员
+E1003,王五,HR,Resigned,HR 专员
+E1004,赵六,Research,Active,研究员
+E1005,陈七,IT,Active,IT 运维工程师
