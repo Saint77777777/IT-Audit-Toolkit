@@ -214,6 +214,34 @@ chmod +x scripts/03_Linux_Auth_Audit.sh
 | `Invalid user` | 使用不存在的账号尝试登录 |
 | `authentication failure` | 认证失败 |
 
+## 运行截图
+
+以下截图在个人测试环境（本机 Windows + WSL2 Ubuntu）实际运行时截取，仅用于演示操作流程。
+
+### 1. 项目文件目录
+
+![项目文件目录](./screenshots/01_project_structure.png)
+
+### 2. PowerShell 运行账号审计脚本
+
+![运行账号审计脚本](./screenshots/02_account_audit_script.png)
+
+### 3. 账号审计 CSV 报告
+
+![账号审计 CSV 报告](./screenshots/03_account_audit_csv.png)
+
+### 4. Windows 事件统计
+
+![Windows 事件统计](./screenshots/04_windows_event_summary.png)
+
+### 5. EVTX 原始日志导出
+
+![EVTX 原始日志导出](./screenshots/05_evtx_export.png)
+
+### 6. WSL2 Ubuntu 认证日志审计
+
+![Linux 认证日志审计](./screenshots/06_linux_auth_audit.png)
+
 ## 环境要求
 
 - Windows 10/11 + PowerShell 5.1 / 7（模块一、二）
@@ -267,7 +295,7 @@ V1.0 已完成：账号信息盘点、账号启用 / 禁用状态查看、未活
 - [x] 模块三：Linux 认证日志收集
 - [x] README 完整版
 - [x] InactiveDays 阈值练习（60 / 90 / 100）+ 启用且需复核账号导出
-- [ ] 运行截图（`screenshots/`）
+- [x] 运行截图（`screenshots/`，6 张）
 
 ## License
 
